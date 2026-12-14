@@ -1,4 +1,5 @@
 using System.Data.SQLite;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -21,12 +22,11 @@ namespace TiendaMantequillaVainilla.Ventanas
 
             // Datos del empleado y reloj en directo
             txtEmpleado.Text = "Dependiente: " + empleado.Nombre;
+
             // Mostrar gestión de trabajadores solo si es admin
-            if (empleado.EsAdmin)
-            {
-                btnRegistrarTrabajador.Visibility = Visibility.Visible;
-                btnEliminarTrabajador.Visibility = Visibility.Visible;
-            }
+            Visibility visibilidadAdmin = empleado.EsAdmin ? Visibility.Visible : Visibility.Collapsed;
+            btnRegistrarTrabajador.Visibility = visibilidadAdmin;
+            btnEliminarTrabajador.Visibility = visibilidadAdmin;
 
             txtSesion.Text = "Sesión iniciada: " + inicioSesion.ToString("dd/MM/yyyy HH:mm:ss");
             ActualizarReloj();
@@ -78,7 +78,7 @@ namespace TiendaMantequillaVainilla.Ventanas
         {
             if (lstArticulos.SelectedItem is Articulo articulo)
             {
-                txtDetalleNombre.Text =  articulo.Nombre + " · " + articulo.Precio.ToString("N2") + " €";
+                txtDetalleNombre.Text = articulo.Nombre + " · " + articulo.Precio.ToString("N2") + " €";
                 txtDetalleDescripcion.Text = articulo.Descripcion + " (" + articulo.StockTexto + ")";
                 sliderCantidad.Minimum = 1;
                 sliderCantidad.Maximum = Math.Max(1, articulo.Stock);
@@ -168,6 +168,11 @@ namespace TiendaMantequillaVainilla.Ventanas
             ActualizarTotal();
         }
 
+        private void Bolsa_Checked(object sender, RoutedEventArgs e)
+        {
+            ActualizarTotal();
+        }
+
         private void RefrescarCarrito()
         {
             lstCarrito.ItemsSource = null;
@@ -179,12 +184,16 @@ namespace TiendaMantequillaVainilla.Ventanas
         private decimal ObtenerRecargo()
         {
             if (_carrito.Count == 0) return 0m;
+
+            if (rbBolsa != null && rbBolsa.IsChecked == true)
+                return 0.15m;
+
             return 0m;
         }
 
         private void ActualizarTotal()
         {
-            if (txtTotal == null || txtDesglose == null ) return;
+            if (txtTotal == null || txtDesglose == null) return;
 
             decimal subtotal = _carrito.Sum(l => l.Subtotal);
             decimal recargo = ObtenerRecargo();
@@ -244,6 +253,10 @@ namespace TiendaMantequillaVainilla.Ventanas
 
         // ───────────── GESTIÓN DEL CATÁLOGO ─────────────
 
+        private void btnNuevaCategoria_Click(object sender, RoutedEventArgs e)
+        {
+            AbrirVentanaCategoria(null);
+        }
         private void btnNuevoArticulo_Click(object sender, RoutedEventArgs e)
         {
             AbrirVentanaArticulo(null);
@@ -260,6 +273,41 @@ namespace TiendaMantequillaVainilla.Ventanas
         }
 
         // Abre la ventana emergente (articulo = null → artículo nuevo) y guarda el resultado
+        private void AbrirVentanaCategoria(Categoria categoria)
+        {
+            if (HayPedidoEnCurso()) return;
+
+            CategoriaWindow ventana = new CategoriaWindow(categoria) { Owner = this };
+            if (ventana.ShowDialog() != true) return;
+
+            try
+            {
+                if (ventana.Resultado.Id == 0)
+                    CategoriaDb.Insertar(ventana.Resultado);
+                else
+                    CategoriaDb.Actualizar(ventana.Resultado);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo guardar la categoría: " + ex.Message, "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            CargarCategorias();
+        }
+
+        private void CargarCategorias()
+        {
+            int? categoriaSeleccionadaId = cmbCategoria.SelectedValue is int id ? id : null;
+
+            List<Categoria> categorias = CategoriaDb.ObtenerTodas();
+            categorias.Insert(0, new Categoria { Id = 0, Nombre = "Todas las categorías" });
+
+            cmbCategoria.ItemsSource = categorias;
+            cmbCategoria.SelectedValue = categoriaSeleccionadaId ?? 0;
+        }
+
         private void AbrirVentanaArticulo(Articulo articulo)
         {
             if (HayPedidoEnCurso()) return;
@@ -344,11 +392,25 @@ namespace TiendaMantequillaVainilla.Ventanas
 
         private void btnRegistrarTrabajador_Click(object sender, RoutedEventArgs e)
         {
-            new RegistroWindow { Owner = this }.ShowDialog();
+            if (_empleado == null || !_empleado.EsAdmin)
+            {
+                MessageBox.Show("Solo un administrador puede registrar nuevos trabajadores.",
+                                "Acceso denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            new RegistroWindow { Owner = this, EsSolicitanteAdmin = _empleado.EsAdmin }.ShowDialog();
         }
 
         private void btnEliminarTrabajador_Click(object sender, RoutedEventArgs e)
         {
+            if (_empleado == null || !_empleado.EsAdmin)
+            {
+                MessageBox.Show("Solo un administrador puede eliminar trabajadores.",
+                                "Acceso denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             // Cargar solo los trabajadores activos que NO sean admin
             var trabajadores = EmpleadoDb.ObtenerActivos().Where(emp => !emp.EsAdmin).ToList();
 
@@ -407,7 +469,7 @@ namespace TiendaMantequillaVainilla.Ventanas
 
                     if (resp == MessageBoxResult.Yes)
                     {
-                        if (EmpleadoDb.EliminarTrabajador(seleccionado.Id))
+                        if (EmpleadoDb.EliminarTrabajador(seleccionado.Id, _empleado.EsAdmin))
                         {
                             MessageBox.Show("Trabajador eliminado correctamente.", "Listo",
                                             MessageBoxButton.OK, MessageBoxImage.Information);
@@ -426,6 +488,5 @@ namespace TiendaMantequillaVainilla.Ventanas
             ventanaSeleccion.Content = panel;
             ventanaSeleccion.ShowDialog();
         }
-
     }
 }

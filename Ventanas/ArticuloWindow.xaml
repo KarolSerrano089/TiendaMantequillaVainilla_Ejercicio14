@@ -7,7 +7,6 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         FontSize="14"
-        FontFamily="{StaticResource AppFont}"
         Foreground="{StaticResource ChocolateBrush}"
         Background="{StaticResource CreamBrush}">
 
@@ -18,13 +17,12 @@
             <TextBlock x:Name="lblTitulo" Text="EDITAR ARTÍCULO" FontSize="18" FontWeight="Bold"
                        Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,12"/>
 
-            <Grid>
+            <Grid Height="262">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -52,9 +50,6 @@
 
                 <Label Grid.Row="5" Content="C_ategoría:" Target="{Binding ElementName=cmbCategoria}"/>
                 <ComboBox Grid.Row="5" Grid.Column="1" x:Name="cmbCategoria" DisplayMemberPath="Nombre" SelectedValuePath="Id"/>
-
-                <Label Grid.Row="6" Content="_Icono:" Target="{Binding ElementName=cmbIcono}"/>
-                <ComboBox Grid.Row="6" Grid.Column="1" x:Name="cmbIcono" FontFamily="Segoe UI Emoji" FontSize="20"/>
             </Grid>
 
             <TextBlock x:Name="txtError" Foreground="{StaticResource RaspberryBrush}" TextWrapping="Wrap"

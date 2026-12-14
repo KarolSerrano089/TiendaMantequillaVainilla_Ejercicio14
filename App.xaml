@@ -5,9 +5,8 @@
 
     <Application.Resources>
 
-        <!-- TIPOGRAFÍA (para usar Shantell Sans: copia la carpeta de fuentes al proyecto,
-             márcala como Resource y cambia el valor por ./Resources/fonts/#Shantell Sans) -->
-        <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+        <!-- TIPOGRAFÍA -->
+        <FontFamily x:Key="AppFont">pack://application:,,,/Recursos/fonts/#Shantell Sans</FontFamily>
 
         <!-- COLORES: paleta de Mantequilla y Vainilla -->
         <Color x:Key="CreamColor">#FAF3E8</Color>

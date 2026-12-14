@@ -6,6 +6,8 @@ namespace TiendaMantequillaVainilla.Ventanas
 {
     public partial class RegistroWindow : Window
     {
+        public bool EsSolicitanteAdmin { get; set; }
+
         public RegistroWindow()
         {
             InitializeComponent();
@@ -44,7 +46,12 @@ namespace TiendaMantequillaVainilla.Ventanas
 
             try
             {
-                EmpleadoDb.Insertar(usuario, txtPass.Password, nombre);
+                EmpleadoDb.Insertar(usuario, txtPass.Password, nombre, EsSolicitanteAdmin);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+                return;
             }
             catch (SQLiteException ex) when (Db.EsRestriccion(ex))
             {

@@ -1,4 +1,5 @@
 using System.Data;
+using System.Data.SQLite;
 using TiendaMantequillaVainilla.Models;
 
 namespace TiendaMantequillaVainilla.Database
@@ -18,6 +19,20 @@ namespace TiendaMantequillaVainilla.Database
                 });
             }
             return lista;
+        }
+
+        public static void Insertar(Categoria categoria)
+        {
+            string sql = "INSERT INTO Categorias (Nombre) VALUES (@nombre);";
+            Db.Ejecutar(sql, new SQLiteParameter("@nombre", categoria.Nombre));
+        }
+
+        public static void Actualizar(Categoria categoria)
+        {
+            string sql = "UPDATE Categorias SET Nombre = @nombre WHERE Id = @id;";
+            Db.Ejecutar(sql,
+                new SQLiteParameter("@nombre", categoria.Nombre),
+                new SQLiteParameter("@id", categoria.Id));
         }
     }
 }

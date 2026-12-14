@@ -27,7 +27,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/Recursos/image/logo.png" Width="60" Height="60" Margin="0,0,12,0"/>
+                    <Image Source="pack://application:,,,/Recursos/image/logo.png" Height="64" Stretch="Uniform"/>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="MANTEQUILLA Y VAINILLA" FontSize="24" FontWeight="Bold"
                                    Foreground="{StaticResource CinnamonBrush}"/>
@@ -41,11 +41,25 @@
                     <TextBlock x:Name="txtReloj" HorizontalAlignment="Right"/>
                 </StackPanel>
 
-
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="btnRegistrarTrabajador" Content="Registrar trabajador" Click="btnRegistrarTrabajador_Click"/>
-                    <Button x:Name="btnEliminarTrabajador" Content="Eliminar trabajador" Click="btnEliminarTrabajador_Click"/>
-                    <Button x:Name="btnCerrarSesion" Content="Cerrar sesión"  Click="btnCerrarSesion_Click"/>
+                    <Button x:Name="btnRegistrarTrabajador" Click="btnRegistrarTrabajador_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Recursos/image/icono-añadir.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                            <TextBlock Text="Registrar trabajador"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnEliminarTrabajador" Click="btnEliminarTrabajador_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Recursos/image/icono-eliminar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                            <TextBlock Text="Eliminar trabajador"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnCerrarSesion" Click="btnCerrarSesion_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Recursos/image/icono-limpiar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                            <TextBlock Text="Cerrar sesión"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Grid>
         </Border>
@@ -81,9 +95,30 @@
 
                     <!-- Gestión del catálogo -->
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Content="Nuevo artículo" Click="btnNuevoArticulo_Click"/>
-                        <Button Content="Editar artículo" Click="btnEditarArticulo_Click"/>
-                        <Button Style="{StaticResource BotonPeligro}" Content="Eliminar artículo" Click="btnEliminarArticulo_Click"/>
+                        <Button Click="btnNuevaCategoria_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Recursos/image/icono-añadir.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                <TextBlock Text="Añadir Categoría"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="btnNuevoArticulo_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Recursos/image/icono-añadir.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                <TextBlock Text="Nuevo artículo"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="btnEditarArticulo_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Recursos/image/icono-editar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                <TextBlock Text="Editar artículo"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource BotonPeligro}" Click="btnEliminarArticulo_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Recursos/image/icono-eliminar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                <TextBlock Text="Eliminar artículo"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
                     <!-- Cuadrícula de tarjetas: ListBox con WrapPanel y plantilla -->
@@ -181,8 +216,12 @@
                             <Slider Grid.Column="2" x:Name="sliderCantidad" Minimum="1" Maximum="1" TickFrequency="1"
                                     IsSnapToTickEnabled="True" IsEnabled="False" VerticalAlignment="Center" Margin="8,0,3,0"/>
                         </Grid>
-                        <Button x:Name="btnAnadir" Style="{StaticResource BotonPrincipal}" Content="Añadir al pedido"
-                                IsEnabled="False" Click="btnAnadir_Click"/>
+                        <Button x:Name="btnAnadir" Click="btnAnadir_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Recursos/image/icono-añadir.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                <TextBlock Text="Añadir al pedido"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
                     <!-- Pedido actual -->
@@ -222,8 +261,10 @@
                         </WrapPanel>
                         <WrapPanel Margin="0,4,0,0">
                             <TextBlock Text="Bolsa:" FontWeight="Bold" VerticalAlignment="Center"/>
-                            <RadioButton x:Name="rbBolsa" Content="Si (+0,15€)" GroupName="bolsa" Margin="8,3,0,3"/>
-                            <RadioButton x:Name="rbBolsaN" Content="No" GroupName="bolsa" IsChecked="True" Margin="8,3,0,3"/>
+                            <RadioButton x:Name="rbBolsa" Content="Si (+0,15€)" GroupName="bolsa" Margin="8,3,0,3"
+                                         Checked="Bolsa_Checked" Unchecked="Bolsa_Checked"/>
+                            <RadioButton x:Name="rbBolsaN" Content="No" GroupName="bolsa" IsChecked="True" Margin="8,3,0,3"
+                                         Checked="Bolsa_Checked" Unchecked="Bolsa_Checked"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,4,0,0">
                             <TextBlock Text="Pago:" FontWeight="Bold" VerticalAlignment="Center"/>
@@ -244,11 +285,26 @@
                         <CheckBox x:Name="chkConfirmar" Content="Confirmo el pedido con el cliente" Margin="3,4,3,6"
                                   Checked="chkConfirmar_Changed" Unchecked="chkConfirmar_Changed"/>
                         <UniformGrid Columns="3">
-                            <Button x:Name="btnCobrar" Style="{StaticResource BotonPrincipal}" Content="Cobrar"
-                                    IsEnabled="False" Click="btnCobrar_Click"/>
-                            <Button x:Name="btnQuitar" Style="{StaticResource BotonPeligro}" Content="Quitar"
-                                    IsEnabled="False" Click="btnQuitar_Click"/>
-                            <Button x:Name="btnLimpiar" Content="Limpiar" Click="btnLimpiar_Click"/>
+                            <Button x:Name="btnCobrar" Style="{StaticResource BotonPrincipal}"
+                                    IsEnabled="False" Click="btnCobrar_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="pack://application:,,,/Recursos/image/icono-guardar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Cobrar"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="btnQuitar" Style="{StaticResource BotonPeligro}"
+                                    IsEnabled="False" Click="btnQuitar_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="pack://application:,,,/Recursos/image/icono-eliminar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Quitar"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Click="btnLimpiar_Click" x:Name="btnLimpiar">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="pack://application:,,,/Recursos/image/icono-limpiar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Limpiar"/>
+                                </StackPanel>
+                            </Button>
                         </UniformGrid>
                     </StackPanel>
                 </Grid>

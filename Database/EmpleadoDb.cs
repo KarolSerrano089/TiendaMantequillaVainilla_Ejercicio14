@@ -42,15 +42,28 @@ namespace TiendaMantequillaVainilla.Database
         }
 
 
-        // Usado por RegistroWindow.xaml.cs (crea siempre trabajadores normales: EsAdmin = 0, Activo = 1)
-        public static void Insertar(string usuario, string contrasena, string nombre)
+        // Solo permite insertar si quien llama es admin
+        public static void Insertar(string usuario, string contrasena, string nombre, bool esSolicitanteAdmin)
         {
+            if (!esSolicitanteAdmin)
+                throw new UnauthorizedAccessException("Solo el administrador puede registrar trabajadores.");
+
             string sql = @"INSERT INTO Empleados (Usuario, Contrasena, Nombre, EsAdmin, Activo) 
-                           VALUES (@usuario, @contrasena, @nombre, 0, 1);";
+                   VALUES (@usuario, @contrasena, @nombre, 0, 1);";
             Db.Ejecutar(sql,
                 new SQLiteParameter("@usuario", usuario),
                 new SQLiteParameter("@contrasena", Seguridad.Hash(contrasena)),
                 new SQLiteParameter("@nombre", nombre));
+        }
+
+        // Solo permite eliminar si quien llama es admin (y además protege EsAdmin = 0)
+        public static bool EliminarTrabajador(int idEmpleado, bool esSolicitanteAdmin)
+        {
+            if (!esSolicitanteAdmin)
+                return false;
+
+            string sql = "UPDATE Empleados SET Activo = 0 WHERE Id = @id AND EsAdmin = 0;";
+            return Db.Ejecutar(sql, new SQLiteParameter("@id", idEmpleado)) > 0;
         }
 
         // Lista trabajadores activos para el desplegable de Eliminar trabajador
@@ -72,13 +85,6 @@ namespace TiendaMantequillaVainilla.Database
                 });
             }
             return lista;
-        }
-
-        // Borrado lógico (protege al admin con EsAdmin = 0)
-        public static bool EliminarTrabajador(int idEmpleado)
-        {
-            string sql = "UPDATE Empleados SET Activo = 0 WHERE Id = @id AND EsAdmin = 0;";
-            return Db.Ejecutar(sql, new SQLiteParameter("@id", idEmpleado)) > 0;
         }
     }
 }

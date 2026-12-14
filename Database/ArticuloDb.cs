@@ -9,7 +9,7 @@ namespace TiendaMantequillaVainilla.Database
         // Artículos filtrados por texto del nombre y, opcionalmente, por categoría
         public static List<Articulo> Buscar(string texto, int? categoriaId)
         {
-            string sql = @"SELECT a.Id, a.Nombre, a.Descripcion, a.Precio, a.Stock, a.Icono, a.CategoriaId, c.Nombre AS CategoriaNombre
+            string sql = @"SELECT a.Id, a.Nombre, a.Descripcion, a.Precio, a.Stock, a.CategoriaId, c.Nombre AS CategoriaNombre
                            FROM Articulos a
                            INNER JOIN Categorias c ON c.Id = a.CategoriaId
                            WHERE a.Nombre LIKE @texto AND (@categoria IS NULL OR a.CategoriaId = @categoria)
@@ -27,7 +27,7 @@ namespace TiendaMantequillaVainilla.Database
 
         public static void Insertar(Articulo articulo)
         {
-            string sql = "INSERT INTO Articulos (Nombre, Descripcion, Precio, Stock, Icono, CategoriaId) VALUES (@nombre, @descripcion, @precio, @stock, @icono, @categoria)";
+            string sql = "INSERT INTO Articulos (Nombre, Descripcion, Precio, Stock, CategoriaId) VALUES (@nombre, @descripcion, @precio, @stock, @icono, @categoria)";
             Db.Ejecutar(sql,
                 new SQLiteParameter("@nombre", articulo.Nombre),
                 new SQLiteParameter("@descripcion", articulo.Descripcion),

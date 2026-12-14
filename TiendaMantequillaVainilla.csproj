@@ -10,14 +10,39 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Recursos\image\1.png" />
+    <None Remove="Recursos\image\2.png" />
+    <None Remove="Recursos\image\3.png" />
+    <None Remove="Recursos\image\icono-añadir.png" />
+    <None Remove="Recursos\image\icono-categoria.png" />
+    <None Remove="Recursos\image\icono-editar.png" />
+    <None Remove="Recursos\image\icono-eliminar.png" />
+    <None Remove="Recursos\image\icono-formulario.png" />
+    <None Remove="Recursos\image\icono-guardar.png" />
+    <None Remove="Recursos\image\icono-limpiar.png" />
+    <None Remove="Recursos\image\icono-producto.png" />
+    <None Remove="Recursos\image\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
   </ItemGroup>
 
-  <!-- La base de datos se copia junto al ejecutable -->
   <ItemGroup>
-    <None Update="tienda_mv.db">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <Resource Include="Recursos\image\1.png" />
+    <Resource Include="Recursos\image\2.png" />
+    <Resource Include="Recursos\image\3.png" />
+    <Resource Include="Recursos\image\icono-añadir.png" />
+    <Resource Include="Recursos\image\icono-categoria.png" />
+    <Resource Include="Recursos\image\icono-editar.png" />
+    <Resource Include="Recursos\image\icono-eliminar.png" />
+    <Resource Include="Recursos\image\icono-formulario.png" />
+    <Resource Include="Recursos\image\icono-guardar.png" />
+    <Resource Include="Recursos\image\icono-limpiar.png" />
+    <Resource Include="Recursos\image\icono-producto.png" />
+    <Resource Include="Recursos\image\logo.png" />
   </ItemGroup>
+
+  <!-- La base de datos se copia junto al ejecutable -->
 
 </Project>

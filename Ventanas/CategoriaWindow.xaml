@@ -1,0 +1,53 @@
+﻿<Window x:Class="TiendaMantequillaVainilla.Ventanas.CategoriaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Categoría"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontSize="14"
+        FontFamily="{StaticResource AppFont}"
+        Foreground="{StaticResource ChocolateBrush}"
+        Background="{StaticResource CreamBrush}">
+
+    <Border Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF" BorderThickness="1"
+            CornerRadius="8" Padding="16" Margin="12">
+        <StackPanel>
+
+            <TextBlock x:Name="lblTitulo" Text="CATEGORÍA" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,12"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Content="_Nombre:" Target="{Binding ElementName=txtNombre}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtNombre"/>
+            </Grid>
+
+            <TextBlock x:Name="txtError" Foreground="{StaticResource RaspberryBrush}" TextWrapping="Wrap"
+                       Margin="6,8,6,0" Visibility="Collapsed"/>
+
+            <Separator Margin="0,12,0,10"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnGuardar" Style="{StaticResource BotonPrincipal}" Width="120" IsDefault="True"
+                        Click="btnGuardar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/Recursos/image/icono-guardar.png" Width="16" Height="16" Margin="0,0,6,0"/>
+                        <TextBlock Text="Guardar"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnCancelar" Style="{StaticResource BotonPeligro}" Width="120" IsCancel="True"
+                        Content="Cancelar"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>

@@ -24,8 +24,6 @@ namespace TiendaMantequillaVainilla.Ventanas
                 Title = "Nuevo artículo";
                 sliderStock.Value = 10;
                 cmbCategoria.SelectedIndex = categorias.Count > 0 ? 0 : -1;
-                cmbIcono.ItemsSource = iconos;
-                cmbIcono.SelectedIndex = 0;
             }
             else
             {
@@ -75,12 +73,6 @@ namespace TiendaMantequillaVainilla.Ventanas
             if (cmbCategoria.SelectedValue is not int categoriaId)
             {
                 MostrarError("Selecciona una categoría.");
-                return;
-            }
-
-            if (cmbIcono.SelectedItem is not string icono)
-            {
-                MostrarError("Selecciona un icono.");
                 return;
             }
 

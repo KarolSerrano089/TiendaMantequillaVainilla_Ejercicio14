@@ -15,7 +15,7 @@
         <StackPanel>
 
             <!-- CABECERA -->
-            <Image Source="/Recursos/image/logo.png" Width="120" Height="120" Margin="0,0,0,12"/>
+            <Image Source="pack://application:,,,/Recursos/image/logo.png" Height="64" Stretch="Uniform"/>
             <TextBlock Text="MANTEQUILLA Y VAINILLA" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"
                        Foreground="{StaticResource CinnamonBrush}"/>
             <TextBlock Text="Acceso del personal de la tienda" FontStyle="Italic" HorizontalAlignment="Center"
