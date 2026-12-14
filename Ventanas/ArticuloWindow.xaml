@@ -1,0 +1,74 @@
+<Window x:Class="TiendaMantequillaVainilla.Ventanas.ArticuloWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Artículo"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontSize="14"
+        FontFamily="{StaticResource AppFont}"
+        Foreground="{StaticResource ChocolateBrush}"
+        Background="{StaticResource CreamBrush}">
+
+    <Border Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF" BorderThickness="1"
+            CornerRadius="8" Padding="16" Margin="12">
+        <StackPanel>
+
+            <TextBlock x:Name="lblTitulo" Text="EDITAR ARTÍCULO" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,12"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Content="_Nombre:" Target="{Binding ElementName=txtNombre}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtNombre"/>
+
+                <Label Grid.Row="1" Content="_Descripción:" Target="{Binding ElementName=txtDescripcion}" VerticalAlignment="Top" Margin="3,10,3,3"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtDescripcion" Height="70" AcceptsReturn="True"
+                         TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+
+                <Label Grid.Row="2" Content="_Precio (€):" Target="{Binding ElementName=txtPrecio}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtPrecio"/>
+
+                <Label Grid.Row="3" Content="_Stock:" Target="{Binding ElementName=txtStock}"/>
+                <!-- Igual que en el ejemplo de clase: TextBox enlazado en los dos sentidos con un Slider -->
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtStock"
+                         Text="{Binding ElementName=sliderStock, Path=Value, Mode=TwoWay}"/>
+                <Slider Grid.Row="4" Grid.Column="1" x:Name="sliderStock" Minimum="0" Maximum="100"
+                        TickFrequency="1" IsSnapToTickEnabled="True" Margin="3,0,3,6"/>
+
+                <Label Grid.Row="5" Content="C_ategoría:" Target="{Binding ElementName=cmbCategoria}"/>
+                <ComboBox Grid.Row="5" Grid.Column="1" x:Name="cmbCategoria" DisplayMemberPath="Nombre" SelectedValuePath="Id"/>
+
+                <Label Grid.Row="6" Content="_Icono:" Target="{Binding ElementName=cmbIcono}"/>
+                <ComboBox Grid.Row="6" Grid.Column="1" x:Name="cmbIcono" FontFamily="Segoe UI Emoji" FontSize="20"/>
+            </Grid>
+
+            <TextBlock x:Name="txtError" Foreground="{StaticResource RaspberryBrush}" TextWrapping="Wrap"
+                       Margin="6,8,6,0" Visibility="Collapsed"/>
+
+            <Separator Margin="0,12,0,10"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnGuardar" Style="{StaticResource BotonPrincipal}" Width="120" IsDefault="True"
+                        Content="Guardar" Click="btnGuardar_Click"/>
+                <Button x:Name="btnCancelar" Style="{StaticResource BotonPeligro}" Width="120" IsCancel="True"
+                        Content="Cancelar"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>

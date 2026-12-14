@@ -1,0 +1,92 @@
+<Application x:Class="TiendaMantequillaVainilla.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Ventanas/LoginWindow.xaml">
+
+    <Application.Resources>
+
+        <!-- TIPOGRAFÍA (para usar Shantell Sans: copia la carpeta de fuentes al proyecto,
+             márcala como Resource y cambia el valor por ./Resources/fonts/#Shantell Sans) -->
+        <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+
+        <!-- COLORES: paleta de Mantequilla y Vainilla -->
+        <Color x:Key="CreamColor">#FAF3E8</Color>
+        <Color x:Key="VanillaColor">#FFFDF9</Color>
+        <Color x:Key="CinnamonColor">#8C583A</Color>
+        <Color x:Key="CaramelColor">#D49A6A</Color>
+        <Color x:Key="ChocolateColor">#3B2820</Color>
+        <Color x:Key="SageColor">#5A8F69</Color>
+        <Color x:Key="RaspberryColor">#C85A53</Color>
+
+        <SolidColorBrush x:Key="CreamBrush" Color="{StaticResource CreamColor}"/>
+        <SolidColorBrush x:Key="VanillaBrush" Color="{StaticResource VanillaColor}"/>
+        <SolidColorBrush x:Key="CinnamonBrush" Color="{StaticResource CinnamonColor}"/>
+        <SolidColorBrush x:Key="CaramelBrush" Color="{StaticResource CaramelColor}"/>
+        <SolidColorBrush x:Key="ChocolateBrush" Color="{StaticResource ChocolateColor}"/>
+        <SolidColorBrush x:Key="SageBrush" Color="{StaticResource SageColor}"/>
+        <SolidColorBrush x:Key="RaspberryBrush" Color="{StaticResource RaspberryColor}"/>
+
+        <!-- ETIQUETAS -->
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource ChocolateBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+
+        <!-- BOTONES -->
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Foreground" Value="{StaticResource ChocolateBrush}"/>
+            <Setter Property="Background" Value="#F3E6D8"/>
+            <Setter Property="BorderBrush" Value="#C9A88E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="BotonPrincipal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource SageBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="BotonPeligro" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#F4DAD7"/>
+        </Style>
+
+        <!-- CAMPOS DE ENTRADA -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="BorderBrush" Value="#C9A88E"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="BorderBrush" Value="#C9A88E"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="BorderBrush" Value="#C9A88E"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource ChocolateBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource ChocolateBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+    </Application.Resources>
+</Application>

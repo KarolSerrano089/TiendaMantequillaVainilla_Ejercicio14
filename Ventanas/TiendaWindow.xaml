@@ -1,0 +1,262 @@
+<Window x:Class="TiendaMantequillaVainilla.Ventanas.TiendaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mantequilla y Vainilla - Tienda"
+        Height="800" Width="1320" MinHeight="720" MinWidth="1150"
+        WindowStartupLocation="CenterScreen"
+        FontSize="14"
+        FontFamily="{StaticResource AppFont}"
+        Foreground="{StaticResource ChocolateBrush}"
+        Background="{StaticResource CreamBrush}">
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA: empleado, inicio de sesión y reloj -->
+        <Border Grid.Row="0" Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF" BorderThickness="1"
+                CornerRadius="10" Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/Recursos/image/logo.png" Width="60" Height="60" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="MANTEQUILLA Y VAINILLA" FontSize="24" FontWeight="Bold"
+                                   Foreground="{StaticResource CinnamonBrush}"/>
+                        <TextBlock Text="Tienda · Punto de venta" FontStyle="Italic"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock x:Name="txtEmpleado" FontWeight="Bold" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="txtSesion" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="txtReloj" HorizontalAlignment="Right"/>
+                </StackPanel>
+
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="btnRegistrarTrabajador" Content="Registrar trabajador" Click="btnRegistrarTrabajador_Click"/>
+                    <Button x:Name="btnEliminarTrabajador" Content="Eliminar trabajador" Click="btnEliminarTrabajador_Click"/>
+                    <Button x:Name="btnCerrarSesion" Content="Cerrar sesión"  Click="btnCerrarSesion_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1" Margin="0,12,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="420"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- CATÁLOGO EN CUADRÍCULA -->
+            <Border Grid.Column="0" Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF" BorderThickness="1"
+                    CornerRadius="8" Padding="12">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="CATÁLOGO" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,8"/>
+
+                    <!-- Búsqueda y filtro -->
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="210"/>
+                        </Grid.ColumnDefinitions>
+                        <Label Content="_Buscar:" Target="{Binding ElementName=txtBuscar}"/>
+                        <TextBox Grid.Column="1" x:Name="txtBuscar" TextChanged="txtBuscar_TextChanged"/>
+                        <Label Grid.Column="2" Content="C_ategoría:" Target="{Binding ElementName=cmbCategoria}"/>
+                        <ComboBox Grid.Column="3" x:Name="cmbCategoria" DisplayMemberPath="Nombre" SelectedValuePath="Id"
+                                  SelectionChanged="cmbCategoria_SelectionChanged"/>
+                    </Grid>
+
+                    <!-- Gestión del catálogo -->
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Nuevo artículo" Click="btnNuevoArticulo_Click"/>
+                        <Button Content="Editar artículo" Click="btnEditarArticulo_Click"/>
+                        <Button Style="{StaticResource BotonPeligro}" Content="Eliminar artículo" Click="btnEliminarArticulo_Click"/>
+                    </StackPanel>
+
+                    <!-- Cuadrícula de tarjetas: ListBox con WrapPanel y plantilla -->
+                    <ListBox x:Name="lstArticulos" Background="White" BorderBrush="#D8C2AF"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="lstArticulos_SelectionChanged">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Marco" Background="Transparent" BorderBrush="Transparent"
+                                                    BorderThickness="2" CornerRadius="12" Margin="2">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Marco" Property="BorderBrush" Value="{StaticResource CaramelBrush}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Marco" Property="BorderBrush" Value="{StaticResource SageBrush}"/>
+                                                    <Setter TargetName="Marco" Property="Background" Value="#E8F1EA"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="150" Height="175" Margin="4" Padding="8" CornerRadius="10"
+                                        Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF" BorderThickness="1">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <!-- Los artículos agotados se ven atenuados -->
+                                                <DataTrigger Binding="{Binding Stock}" Value="0">
+                                                    <Setter Property="Opacity" Value="0.45"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Icono}" FontFamily="Segoe UI Emoji" FontSize="44"
+                                                   HorizontalAlignment="Center" Foreground="{StaticResource CinnamonBrush}"/>
+                                        <TextBlock Text="{Binding Nombre}" FontWeight="Bold" TextWrapping="Wrap"
+                                                   TextAlignment="Center" Height="40" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding Precio, StringFormat={}{0:N2} €}" FontSize="16"
+                                                   HorizontalAlignment="Center" Foreground="{StaticResource CinnamonBrush}"/>
+                                        <TextBlock Text="{Binding StockTexto}" FontSize="12" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- ARTÍCULO SELECCIONADO, PEDIDO Y COBRO -->
+            <Border Grid.Column="1" Margin="10,0,0,0" Background="{StaticResource VanillaBrush}" BorderBrush="#D8C2AF"
+                    BorderThickness="1" CornerRadius="8" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Detalle del artículo y cantidad -->
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="ARTÍCULO SELECCIONADO" FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,6"/>
+                        <TextBlock x:Name="txtDetalleNombre" Text="Elige un artículo de la cuadrícula" FontWeight="Bold" Margin="3"/>
+                        <TextBlock x:Name="txtDetalleDescripcion" TextWrapping="Wrap" MinHeight="20" Margin="3,0,3,6"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Content="_Cantidad:" Target="{Binding ElementName=txtCantidad}"/>
+                            <!-- El TextBox y el Slider están enlazados en los dos sentidos -->
+                            <TextBox Grid.Column="1" x:Name="txtCantidad"
+                                     Text="{Binding ElementName=sliderCantidad, Path=Value, Mode=TwoWay}"/>
+                            <Slider Grid.Column="2" x:Name="sliderCantidad" Minimum="1" Maximum="1" TickFrequency="1"
+                                    IsSnapToTickEnabled="True" IsEnabled="False" VerticalAlignment="Center" Margin="8,0,3,0"/>
+                        </Grid>
+                        <Button x:Name="btnAnadir" Style="{StaticResource BotonPrincipal}" Content="Añadir al pedido"
+                                IsEnabled="False" Click="btnAnadir_Click"/>
+                    </StackPanel>
+
+                    <!-- Pedido actual -->
+                    <DockPanel Grid.Row="1" Margin="0,10,0,0">
+                        <TextBlock DockPanel.Dock="Top" Text="PEDIDO ACTUAL" FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource CinnamonBrush}" Margin="3,0,3,6"/>
+                        <ListBox x:Name="lstCarrito" HorizontalContentAlignment="Stretch" MinHeight="90"
+                                 Background="White" BorderBrush="#D8C2AF" SelectionChanged="lstCarrito_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Icono}" FontFamily="Segoe UI Emoji" FontSize="20"
+                                                   Foreground="{StaticResource CinnamonBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Nombre}" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Cantidad, StringFormat=x{0}}" Margin="8,0"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Subtotal, StringFormat={}{0:N2} €}" FontWeight="Bold"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+
+                    <!-- Servicio y forma de pago -->
+                    <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                        <WrapPanel RadioButton.Checked="Servicio_Checked">
+                            <TextBlock Text="Servicio:" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <RadioButton x:Name="rbLocal" Content="En tienda" GroupName="servicio" IsChecked="True" Margin="8,3,0,3"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,4,0,0">
+                            <TextBlock Text="Bolsa:" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <RadioButton x:Name="rbBolsa" Content="Si (+0,15€)" GroupName="bolsa" Margin="8,3,0,3"/>
+                            <RadioButton x:Name="rbBolsaN" Content="No" GroupName="bolsa" IsChecked="True" Margin="8,3,0,3"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,4,0,0">
+                            <TextBlock Text="Pago:" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <RadioButton x:Name="rbEfectivo" Content="Efectivo" GroupName="pago" IsChecked="True" Margin="8,3,0,3"/>
+                            <RadioButton x:Name="rbTarjeta" Content="Tarjeta" GroupName="pago" Margin="8,3,0,3"/>
+                        </WrapPanel>
+                    </StackPanel>
+
+                    <!-- Total -->
+                    <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                        <TextBlock x:Name="txtDesglose" Margin="3,0"/>
+                        <TextBlock x:Name="txtTotal" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource CinnamonBrush}" Margin="3"/>
+                    </StackPanel>
+
+                    <!-- Confirmación y botones -->
+                    <StackPanel Grid.Row="4">
+                        <CheckBox x:Name="chkConfirmar" Content="Confirmo el pedido con el cliente" Margin="3,4,3,6"
+                                  Checked="chkConfirmar_Changed" Unchecked="chkConfirmar_Changed"/>
+                        <UniformGrid Columns="3">
+                            <Button x:Name="btnCobrar" Style="{StaticResource BotonPrincipal}" Content="Cobrar"
+                                    IsEnabled="False" Click="btnCobrar_Click"/>
+                            <Button x:Name="btnQuitar" Style="{StaticResource BotonPeligro}" Content="Quitar"
+                                    IsEnabled="False" Click="btnQuitar_Click"/>
+                            <Button x:Name="btnLimpiar" Content="Limpiar" Click="btnLimpiar_Click"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- PIE -->
+        <TextBlock Grid.Row="2" x:Name="txtEstado" HorizontalAlignment="Center" FontStyle="Italic"
+                   Foreground="{StaticResource CinnamonBrush}" Margin="4"/>
+    </Grid>
+</Window>
